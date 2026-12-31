@@ -1,0 +1,1057 @@
+[
+  {
+    "id": "A01",
+    "question": "Does the Waitress server handle streaming request bodies?",
+    "answerable": true,
+    "gold_quote": "It does not support streaming requests, full request data is always buffered.",
+    "status": "ANSWERED",
+    "answer": "No, Waitress does not support streaming request bodies; it always buffers the full request data.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "It does not support streaming requests, full request data is always buffered."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "deploying/waitress.rst#0.0",
+      "c2": "web-security.rst#1.0",
+      "c3": "patterns/streaming.rst#4.0",
+      "c4": "lifecycle.rst#4.0"
+    }
+  },
+  {
+    "id": "A02",
+    "question": "How many processes does Waitress run with?",
+    "answerable": true,
+    "gold_quote": "It uses a single process with multiple thread workers.",
+    "status": "REFUSED_MODEL",
+    "answer": "",
+    "verified": [],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "tutorial/deploy.rst#3.0",
+      "c2": "deploying/index.rst#1.0",
+      "c3": "deploying/waitress.rst#3.0",
+      "c4": "deploying/mod_wsgi.rst#2.0"
+    }
+  },
+  {
+    "id": "A03",
+    "question": "Where on the request object do I find an uploaded file?",
+    "answerable": true,
+    "gold_quote": "The application accesses the file from the flask.request.files dictionary on the request object.",
+    "status": "ANSWERED",
+    "answer": "In the request object's files dictionary, accessed as flask.request.files.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "You can access those files by looking at the flask.request.files attribute on the request object."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "quickstart.rst#12.0",
+      "c2": "patterns/fileuploads.rst#0.0",
+      "c3": "patterns/fileuploads.rst#2.0",
+      "c4": "testing.rst#4.0"
+    }
+  },
+  {
+    "id": "A04",
+    "question": "Can I run uWSGI directly on Windows?",
+    "answerable": true,
+    "gold_quote": "It does not support Windows (but does run on WSL).",
+    "status": "ANSWERED",
+    "answer": "No, uWSGI does not support Windows directly.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "It does not support Windows (but does run on WSL)."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "deploying/uwsgi.rst#0.0",
+      "c2": "deploying/uwsgi.rst#2.0",
+      "c3": "deploying/uwsgi.rst#3.0",
+      "c4": "deploying/waitress.rst#0.0"
+    }
+  },
+  {
+    "id": "A05",
+    "question": "Which Flask version added URL processors?",
+    "answerable": true,
+    "gold_quote": "Flask 0.7 introduces the concept of URL processors.",
+    "status": "ANSWERED",
+    "answer": "Flask 0.7",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "Flask 0.7 introduces the concept of URL processors."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "patterns/urlprocessors.rst#0.0",
+      "c2": "patterns/urlprocessors.rst#2.0",
+      "c3": "patterns/fileuploads.rst#2.0",
+      "c4": "api.rst#19.2"
+    }
+  },
+  {
+    "id": "A06",
+    "question": "What is the recommended command to start the development server?",
+    "answerable": true,
+    "gold_quote": "The flask run CLI command is the recommended way to run the development server.",
+    "status": "ANSWERED",
+    "answer": "Use the `flask run` command (e.g., `flask --app hello run`).",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "The flask run CLI command is the recommended way to run the development server."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "server.rst#2.0",
+      "c2": "cli.rst#3.0",
+      "c3": "patterns/appdispatch.rst#1.0",
+      "c4": "server.rst#1.0"
+    }
+  },
+  {
+    "id": "A07",
+    "question": "Why is it useful that the application object is explicit?",
+    "answerable": true,
+    "gold_quote": "you can subclass the base class (flask.Flask) to alter specific behavior.",
+    "status": "ANSWERED",
+    "answer": "An explicit Flask object lets you customize the app (e.g., subclass Flask), easily wrap it with WSGI middleware, create it via a factory for unit\u2011testing and multiple simultaneous instances, and supply the module name so Flask can locate templates and static files correctly.",
+    "verified": [
+      {
+        "chunk": "c4",
+        "quote": "Whenever you create a Flask instance you usually pass it `__name__` as package name. Flask depends on that information to properly load resources relative to your module."
+      }
+    ],
+    "rejected": [
+      {
+        "chunk": "c2",
+        "quote": "The third reason is \"explicit is better than implicit\". That object is your WSGI application... If you want to apply a WSGI middleware, just wrap it and you're done... this design makes it possible to use a factory function to create the application which is very helpful for unit testing"
+      },
+      {
+        "chunk": "c3",
+        "quote": "The most important one is that implicit application objects require that there may only be one instance at the time... A good example for this is unit testing. When you want to test something it can be very helpful to create a minimal application to test specific behavior."
+      }
+    ],
+    "warnings": [],
+    "retrieved": {
+      "c1": "design.rst#1.1",
+      "c2": "design.rst#1.3",
+      "c3": "design.rst#1.0",
+      "c4": "design.rst#1.2"
+    }
+  },
+  {
+    "id": "A08",
+    "question": "Can I start background tasks with asyncio.create_task inside an async view?",
+    "answerable": true,
+    "gold_quote": "Therefore you cannot spawn background tasks, for example via asyncio.create_task.",
+    "status": "ANSWERED",
+    "answer": "No, you cannot start background tasks with asyncio.create_task inside an async view; such tasks are cancelled when the async function completes.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "Therefore you cannot spawn background tasks, for example via asyncio.create_task."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "async-await.rst#3.0",
+      "c2": "async-await.rst#2.0",
+      "c3": "gevent.rst#2.0",
+      "c4": "patterns/celery.rst#0.0"
+    }
+  },
+  {
+    "id": "A09",
+    "question": "Which proxies exist only while a request is being handled, not during a CLI command?",
+    "answerable": true,
+    "gold_quote": "During an app context, current_app and g are available, while during a request context request and session are also available.",
+    "status": "ANSWERED",
+    "answer": "The request and session proxies are only available while a request is being handled.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "During an app context, current_app and g are available, while during a request context request and session are also available."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "appcontext.rst#0.0",
+      "c2": "appcontext.rst#4.0",
+      "c3": "design.rst#5.0",
+      "c4": "lifecycle.rst#4.2"
+    }
+  },
+  {
+    "id": "A10",
+    "question": "Which testing framework do the Flask testing docs use?",
+    "answerable": true,
+    "gold_quote": "We will use the pytest framework to set up and run our tests.",
+    "status": "ANSWERED",
+    "answer": "pytest",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "We will use the pytest framework to set up and run our tests."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "testing.rst#0.0",
+      "c2": "testing.rst#8.0",
+      "c3": "index.rst#1.0",
+      "c4": "testing.rst#3.0"
+    }
+  },
+  {
+    "id": "A11",
+    "question": "What is the default endpoint name of a view?",
+    "answerable": true,
+    "gold_quote": "by default it's the same as the name of the view function.",
+    "status": "ANSWERED",
+    "answer": "The default endpoint name is the name of the view function.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "by default it's the same as the name of the view function."
+      },
+      {
+        "chunk": "c2",
+        "quote": "Flask itself assumes that the name of the view function is the name of the endpoint if not explicitly stated."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "tutorial/views.rst#7.0",
+      "c2": "api.rst#19.2",
+      "c3": "api.rst#20.0",
+      "c4": "blueprints.rst#10.0"
+    }
+  },
+  {
+    "id": "A12",
+    "question": "What is the endpoint name of the login view inside the auth blueprint?",
+    "answerable": true,
+    "gold_quote": "the endpoint for the login function you wrote above is 'auth.login' because you added it to the 'auth' blueprint.",
+    "status": "ANSWERED",
+    "answer": "auth.login",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "the endpoint for the login function you wrote above is 'auth.login' because you added it to the 'auth' blueprint."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "tutorial/views.rst#7.0",
+      "c2": "tutorial/blog.rst#2.0",
+      "c3": "blueprints.rst#10.0",
+      "c4": "tutorial/views.rst#2.0"
+    }
+  },
+  {
+    "id": "A13",
+    "question": "For how long does a flashed message stay available?",
+    "answerable": true,
+    "gold_quote": "record a message at the end of a request and access it on the next (and only the next) request.",
+    "status": "ANSWERED",
+    "answer": "A flashed message is available only on the next request.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "record a message at the end of a request and access it on the next (and only the next) request."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "quickstart.rst#18.0",
+      "c2": "tutorial/templates.rst#2.0",
+      "c3": "patterns/flashing.rst#2.0",
+      "c4": "patterns/flashing.rst#0.0"
+    }
+  },
+  {
+    "id": "A14",
+    "question": "Which config key limits the allowed Host header values?",
+    "answerable": true,
+    "gold_quote": "set TRUSTED_HOSTS to restrict what values the Host header may be.",
+    "status": "ANSWERED",
+    "answer": "TRUSTED_HOSTS",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "When deploying your application, set TRUSTED_HOSTS to restrict what values the Host header may be."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "web-security.rst#11.0",
+      "c2": "patterns/fileuploads.rst#2.0",
+      "c3": "deploying/proxy_fix.rst#0.0",
+      "c4": "web-security.rst#10.0"
+    }
+  },
+  {
+    "id": "A15",
+    "question": "Is it safe to run Gunicorn as the root user?",
+    "answerable": true,
+    "gold_quote": "Gunicorn should not be run as root because it would cause your application code to run as root, which is not secure.",
+    "status": "ANSWERED",
+    "answer": "No, it is not safe to run Gunicorn as root because it would cause your application code to run as root, which is not secure.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "Gunicorn should not be run as root because it would cause your application code to run as root, which is not secure."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "deploying/gunicorn.rst#3.0",
+      "c2": "deploying/mod_wsgi.rst#3.0",
+      "c3": "deploying/gunicorn.rst#0.0",
+      "c4": "deploying/uwsgi.rst#3.0"
+    }
+  },
+  {
+    "id": "A16",
+    "question": "What should sit in front of Gunicorn so it can serve ports 80 and 443?",
+    "answerable": true,
+    "gold_quote": "a reverse proxy such as nginx or apache-httpd should be used in front of Gunicorn.",
+    "status": "ANSWERED",
+    "answer": "A reverse proxy such as nginx or apache\u2011httpd should be placed in front of Gunicorn.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "Instead, a reverse proxy such as nginx or apache-httpd should be used in front of Gunicorn."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "deploying/gunicorn.rst#3.0",
+      "c2": "deploying/waitress.rst#3.0",
+      "c3": "deploying/gevent.rst#3.0",
+      "c4": "deploying/uwsgi.rst#3.0"
+    }
+  },
+  {
+    "id": "A17",
+    "question": "Can I add response headers from inside a streaming generator?",
+    "answerable": true,
+    "gold_quote": "Headers cannot be changed after the streaming response starts.",
+    "status": "ANSWERED",
+    "answer": "No, headers must be set before the streaming response starts; they cannot be added inside the generator.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "Headers cannot be changed after the streaming response starts.\n\nWhen using streaming, it's important to be aware of the order than an HTTP\nresponse is sent. All headers must be sent first, then the body. More headers\ncannot be sent after the body has begun. Therefore, you must make sure all\nheaders are set before starting the response, outside the generator."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "patterns/streaming.rst#1.0",
+      "c2": "quickstart.rst#15.0",
+      "c3": "templating.rst#6.0",
+      "c4": "patterns/streaming.rst#2.0"
+    }
+  },
+  {
+    "id": "A18",
+    "question": "Can I open http://0.0.0.0:8000 in my browser?",
+    "answerable": true,
+    "gold_quote": "0.0.0.0 is not a valid address to navigate to, you'd use a specific IP address in your browser.",
+    "status": "ANSWERED",
+    "answer": "No, 0.0.0.0 is not a valid address to navigate to; you need to use a specific IP address in the browser.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "0.0.0.0 is not a valid address to navigate to, you'd use a specific IP address in your browser."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "deploying/gunicorn.rst#3.0",
+      "c2": "deploying/uwsgi.rst#3.0",
+      "c3": "cli.rst#8.0",
+      "c4": "deploying/uwsgi.rst#2.0"
+    }
+  },
+  {
+    "id": "A19",
+    "question": "What does Flask return if an exception has no registered handler?",
+    "answerable": true,
+    "gold_quote": "When there is no error handler registered for an exception, a 500 Internal Server Error will be returned instead.",
+    "status": "ANSWERED",
+    "answer": "Flask returns a 500 Internal Server Error.",
+    "verified": [
+      {
+        "chunk": "c4",
+        "quote": "When there is no error handler registered for an exception, a 500 Internal Server Error will be returned instead."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "errorhandling.rst#3.0",
+      "c2": "errorhandling.rst#5.0",
+      "c3": "api.rst#17.1",
+      "c4": "errorhandling.rst#6.0"
+    }
+  },
+  {
+    "id": "A20",
+    "question": "How do I get the original exception inside a 500 error handler?",
+    "answerable": true,
+    "gold_quote": "The original error is available as e.original_exception.",
+    "status": "ANSWERED",
+    "answer": "Access e.original_exception inside the 500 error handler.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "The original error is available as e.original_exception."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "errorhandling.rst#6.0",
+      "c2": "errorhandling.rst#5.1",
+      "c3": "errorhandling.rst#2.0",
+      "c4": "errorhandling.rst#4.0"
+    }
+  },
+  {
+    "id": "A21",
+    "question": "What happens to a 500 handler when debug mode is on?",
+    "answerable": true,
+    "gold_quote": "Instead, the interactive debugger will be shown.",
+    "status": "ANSWERED",
+    "answer": "When debug mode is on, the 500 error handler is bypassed and the interactive debugger is shown instead.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "In debug mode, a handler for \"500 Internal Server Error\" will not be used. Instead, the interactive debugger will be shown."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "errorhandling.rst#6.0",
+      "c2": "debugging.rst#3.0",
+      "c3": "cli.rst#4.0",
+      "c4": "quickstart.rst#2.0"
+    }
+  },
+  {
+    "id": "A22",
+    "question": "How can I build a request context inside the flask shell?",
+    "answerable": true,
+    "gold_quote": "The easiest way to create a proper request context from the shell is by using the flask.Flask.test_request_context method",
+    "status": "ANSWERED",
+    "answer": "In the shell, call app.test_request_context() to get a RequestContext object, then push it with ctx.push() (and later pop with ctx.pop()).",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "The easiest way to create a proper request context from the shell is by using the flask.Flask.test_request_context method which creates us a flask.ctx.RequestContext:"
+      }
+    ],
+    "rejected": [
+      {
+        "chunk": "c1",
+        "quote": ">>> ctx = app.test_request_context()\n>>> ctx.push()"
+      }
+    ],
+    "warnings": [],
+    "retrieved": {
+      "c1": "shell.rst#1.0",
+      "c2": "cli.rst#6.0",
+      "c3": "quickstart.rst#7.0",
+      "c4": "patterns/sqlite3.rst#1.0"
+    }
+  },
+  {
+    "id": "A23",
+    "question": "Does the flask shell give me current_app automatically?",
+    "answerable": true,
+    "gold_quote": "flask shell pushes an app context automatically, so current_app and g are already available.",
+    "status": "ANSWERED",
+    "answer": "Yes\u2014flask shell automatically pushes an app context, so current_app is available.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "flask shell pushes an app context automatically, so current_app and g are already available."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "shell.rst#1.0",
+      "c2": "shell.rst#0.0",
+      "c3": "cli.rst#6.0",
+      "c4": "signals.rst#4.0"
+    }
+  },
+  {
+    "id": "A24",
+    "question": "Do I need async def to use gevent with Flask?",
+    "answerable": true,
+    "gold_quote": "This works without needing to write async def or await anywhere",
+    "status": "ANSWERED",
+    "answer": "No, you don't need to write async def; gevent works without async/await.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "This works without needing to write async def or await anywhere, but relies on gevent and greenlet's low level manipulation of the Python interpreter."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "gevent.rst#0.0",
+      "c2": "gevent.rst#2.0",
+      "c3": "async-await.rst#4.0",
+      "c4": "gevent.rst#1.0"
+    }
+  },
+  {
+    "id": "A25",
+    "question": "Is a Blueprint a complete application?",
+    "answerable": true,
+    "gold_quote": "but it is not actually an application.",
+    "status": "ANSWERED",
+    "answer": "No, a Blueprint is not a complete application; it is not actually an application.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "A blueprint in Flask is not a pluggable app because it is not actually an application -- it's a set of operations which can be registered on an application, even multiple times."
+      },
+      {
+        "chunk": "c3",
+        "quote": "Blueprint object works similarly to a Flask application object, but it is not actually an application."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "blueprints.rst#1.0",
+      "c2": "blueprints.rst#1.1",
+      "c3": "blueprints.rst#0.0",
+      "c4": "blueprints.rst#2.0"
+    }
+  },
+  {
+    "id": "A26",
+    "question": "Does Flask include caching on its own?",
+    "answerable": true,
+    "gold_quote": "Flask itself does not provide caching for you, but Flask-Caching, an extension for Flask does.",
+    "status": "ANSWERED",
+    "answer": "No, Flask does not provide caching on its own.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "Flask itself does not provide caching for you, but Flask-Caching, an extension for Flask does."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "patterns/caching.rst#0.0",
+      "c2": "patterns/viewdecorators.rst#2.0",
+      "c3": "patterns/index.rst#0.0",
+      "c4": "extensions.rst#3.0"
+    }
+  },
+  {
+    "id": "A27",
+    "question": "Which libraries does Flask depend on?",
+    "answerable": true,
+    "gold_quote": "Flask depends on the Werkzeug WSGI toolkit, the Jinja template engine, and the Click CLI toolkit.",
+    "status": "ANSWERED",
+    "answer": "Werkzeug and Jinja",
+    "verified": [
+      {
+        "chunk": "c3",
+        "quote": "Why does Flask call itself a microframework and yet it depends on two libraries (namely Werkzeug and Jinja)."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "api.rst#0.0",
+      "c2": "logging.rst#6.0",
+      "c3": "design.rst#4.1",
+      "c4": "design.rst#1.2"
+    }
+  },
+  {
+    "id": "A28",
+    "question": "Can mod_wsgi bind to privileged ports?",
+    "answerable": true,
+    "gold_quote": "mod_wsgi can be run as root to bind to privileged ports like 80 and 443.",
+    "status": "ANSWERED",
+    "answer": "Yes, mod_wsgi can bind to privileged ports like 80 and 443 when run as root.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "Unlike the other WSGI servers in these docs, mod_wsgi can be run as root to bind to privileged ports like 80 and 443."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "deploying/mod_wsgi.rst#3.0",
+      "c2": "deploying/waitress.rst#3.0",
+      "c3": "deploying/gevent.rst#3.0",
+      "c4": "deploying/gunicorn.rst#3.0"
+    }
+  },
+  {
+    "id": "A29",
+    "question": "What can child templates do with a base skeleton template?",
+    "answerable": true,
+    "gold_quote": "defines blocks that child templates can override.",
+    "status": "ANSWERED",
+    "answer": "Child templates can override the blocks defined in the base skeleton template, filling those sections with their own content.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "Template inheritance allows you to build a base \"skeleton\" template that contains all the common elements of your site and defines blocks that child templates can override."
+      },
+      {
+        "chunk": "c2",
+        "quote": "It's the job of \"child\" templates to fill the empty blocks with content"
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "patterns/templateinheritance.rst#0.0",
+      "c2": "patterns/templateinheritance.rst#1.0",
+      "c3": "tutorial/templates.rst#2.1",
+      "c4": "tutorial/templates.rst#2.0"
+    }
+  },
+  {
+    "id": "A30",
+    "question": "Which module creates virtual environments in Python?",
+    "answerable": true,
+    "gold_quote": "Python comes bundled with the venv module to create virtual environments.",
+    "status": "ANSWERED",
+    "answer": "The venv module",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "Python comes bundled with the venv module to create virtual environments."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "installation.rst#5.0",
+      "c2": "tutorial/layout.rst#0.0",
+      "c3": "tutorial/install.rst#2.0",
+      "c4": "tutorial/deploy.rst#3.0"
+    }
+  },
+  {
+    "id": "A31",
+    "question": "Should extension configuration be changed once requests are being served?",
+    "answerable": true,
+    "gold_quote": "Configuration should not be changed after the application setup phase is complete and the server begins handling requests.",
+    "status": "ANSWERED",
+    "answer": "No, extension configuration should not be changed after the server starts handling requests.",
+    "verified": [
+      {
+        "chunk": "c2",
+        "quote": "Configuration should not be changed after the application setup phase is complete and the server begins handling requests."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "lifecycle.rst#1.0",
+      "c2": "extensiondev.rst#4.1",
+      "c3": "extensiondev.rst#4.0",
+      "c4": "patterns/appfactories.rst#4.0"
+    }
+  },
+  {
+    "id": "A32",
+    "question": "Which form encoding is needed so a browser can upload a file?",
+    "answerable": true,
+    "gold_quote": "A <form> tag is marked with enctype=multipart/form-data",
+    "status": "ANSWERED",
+    "answer": "Use enctype=\"multipart/form-data\" on the form.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "Just make sure not to forget to set the enctype=\"multipart/form-data\" attribute on your HTML form, otherwise the browser will not transmit your files at all."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "quickstart.rst#12.0",
+      "c2": "patterns/fileuploads.rst#1.1",
+      "c3": "testing.rst#4.0",
+      "c4": "patterns/fileuploads.rst#0.0"
+    }
+  },
+  {
+    "id": "A33",
+    "question": "What is a class-based view?",
+    "answerable": true,
+    "gold_quote": "A class-based view is a class that acts as a view function.",
+    "status": "ANSWERED",
+    "answer": "A class-based view is a class that functions like a view, allowing multiple instances with different arguments to modify its behavior.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "A class-based view is a class that acts as a view function. Because it is a class, different instances of the class can be created with different arguments, to change the behavior of the view."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "views.rst#0.0",
+      "c2": "async-await.rst#1.0",
+      "c3": "views.rst#6.0",
+      "c4": "tutorial/templates.rst#2.0"
+    }
+  },
+  {
+    "id": "A34",
+    "question": "What does the init-db command in the tutorial do?",
+    "answerable": true,
+    "gold_quote": "calls the init_db function and shows a success message to the user.",
+    "status": "ANSWERED",
+    "answer": "It runs the init_db function, which clears any existing data, creates the database tables, and then prints \u201cInitialized the database.\u201d (creating the sqlite file in the instance folder).",
+    "verified": [
+      {
+        "chunk": "c3",
+        "quote": "click.command defines a command line command called init-db that calls the init_db function and shows a success message to the user."
+      },
+      {
+        "chunk": "c4",
+        "quote": "def init_db_command():\n        \"\"\"Clear the existing data and create new tables.\"\"\"\n        init_db()\n        click.echo('Initialized the database.')"
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "tutorial/database.rst#5.0",
+      "c2": "tutorial/tests.rst#4.0",
+      "c3": "tutorial/database.rst#3.1",
+      "c4": "tutorial/database.rst#3.0"
+    }
+  },
+  {
+    "id": "A35",
+    "question": "What does application dispatching mean?",
+    "answerable": true,
+    "gold_quote": "Application dispatching is the process of combining multiple Flask applications on the WSGI level.",
+    "status": "ANSWERED",
+    "answer": "Application dispatching is the process of combining multiple Flask (or any WSGI) applications at the WSGI level so they can run side\u2011by\u2011side in the same interpreter.",
+    "verified": [
+      {
+        "chunk": "c1",
+        "quote": "Application dispatching is the process of combining multiple Flask applications on the WSGI level.  You can combine not only Flask applications but any WSGI application."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "patterns/appdispatch.rst#0.0",
+      "c2": "patterns/appdispatch.rst#2.0",
+      "c3": "patterns/appdispatch.rst#3.0",
+      "c4": "blueprints.rst#2.0"
+    }
+  },
+  {
+    "id": "A36",
+    "question": "What kind of framework is Flask?",
+    "answerable": true,
+    "gold_quote": "Flask is a lightweight WSGI web application framework.",
+    "status": "ANSWERED",
+    "answer": "Flask is a lightweight WSGI web application framework.",
+    "verified": [
+      {
+        "chunk": "c2",
+        "quote": "Flask is a lightweight WSGI web application framework."
+      }
+    ],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "design.rst#0.0",
+      "c2": "index.rst#1.0",
+      "c3": "design.rst#6.0",
+      "c4": "design.rst#7.0"
+    }
+  },
+  {
+    "id": "U01",
+    "question": "How do I deploy a Flask app on Kubernetes with Helm charts?",
+    "answerable": false,
+    "gold_quote": null,
+    "status": "REFUSED_MODEL",
+    "answer": "",
+    "verified": [],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "patterns/appdispatch.rst#1.0",
+      "c2": "cli.rst#3.0",
+      "c3": "cli.rst#16.0",
+      "c4": "tutorial/deploy.rst#3.0"
+    }
+  },
+  {
+    "id": "U02",
+    "question": "How do I add OAuth2 login with Google to a Flask app?",
+    "answerable": false,
+    "gold_quote": null,
+    "status": "REFUSED_MODEL",
+    "answer": "",
+    "verified": [],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "quickstart.rst#8.0",
+      "c2": "quickstart.rst#7.0",
+      "c3": "deploying/index.rst#2.0",
+      "c4": "tutorial/tests.rst#5.0"
+    }
+  },
+  {
+    "id": "U03",
+    "question": "Who is the original author of Flask?",
+    "answerable": false,
+    "gold_quote": null,
+    "status": "REFUSED_MODEL",
+    "answer": "",
+    "verified": [],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "errorhandling.rst#6.0",
+      "c2": "patterns/viewdecorators.rst#1.0",
+      "c3": "async-await.rst#5.0",
+      "c4": "extensiondev.rst#7.0"
+    }
+  },
+  {
+    "id": "U04",
+    "question": "What does hosting a Flask app on Heroku cost per month?",
+    "answerable": false,
+    "gold_quote": null,
+    "status": "REFUSED_MODEL",
+    "answer": "",
+    "verified": [],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "patterns/appdispatch.rst#3.0",
+      "c2": "deploying/index.rst#2.0",
+      "c3": "quickstart.rst#1.1",
+      "c4": "web-security.rst#11.0"
+    }
+  },
+  {
+    "id": "U05",
+    "question": "How do I set up PostgreSQL connection pooling for Flask?",
+    "answerable": false,
+    "gold_quote": null,
+    "status": "REFUSED_MODEL",
+    "answer": "",
+    "verified": [],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "testing.rst#0.0",
+      "c2": "appcontext.rst#2.0",
+      "c3": "lifecycle.rst#1.1",
+      "c4": "extensiondev.rst#3.0"
+    }
+  },
+  {
+    "id": "U06",
+    "question": "How do I issue and validate JWT access tokens in Flask?",
+    "answerable": false,
+    "gold_quote": null,
+    "status": "REFUSED_MODEL",
+    "answer": "",
+    "verified": [],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "patterns/wtforms.rst#2.0",
+      "c2": "testing.rst#9.0",
+      "c3": "patterns/celery.rst#4.0",
+      "c4": "web-security.rst#3.1"
+    }
+  },
+  {
+    "id": "U07",
+    "question": "How do I add per-user rate limiting to my Flask API?",
+    "answerable": false,
+    "gold_quote": null,
+    "status": "REFUSED_MODEL",
+    "answer": "",
+    "verified": [],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "quickstart.rst#16.0",
+      "c2": "extensiondev.rst#4.0",
+      "c3": "extensions.rst#0.0",
+      "c4": "errorhandling.rst#10.0"
+    }
+  },
+  {
+    "id": "U08",
+    "question": "How do I deploy Flask on AWS Lambda with API Gateway?",
+    "answerable": false,
+    "gold_quote": null,
+    "status": "REFUSED_MODEL",
+    "answer": "",
+    "verified": [],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "api.rst#0.0",
+      "c2": "server.rst#1.0",
+      "c3": "errorhandling.rst#10.0",
+      "c4": "views.rst#0.0"
+    }
+  },
+  {
+    "id": "U09",
+    "question": "How do I write a Dockerfile and docker-compose file for Flask?",
+    "answerable": false,
+    "gold_quote": null,
+    "status": "REFUSED_MODEL",
+    "answer": "",
+    "verified": [],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "tutorial/static.rst#0.0",
+      "c2": "tutorial/layout.rst#0.1",
+      "c3": "patterns/fileuploads.rst#0.0",
+      "c4": "quickstart.rst#12.0"
+    }
+  },
+  {
+    "id": "U10",
+    "question": "How do I build a GraphQL API with Flask?",
+    "answerable": false,
+    "gold_quote": null,
+    "status": "REFUSED_MODEL",
+    "answer": "",
+    "verified": [],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "extensions.rst#0.0",
+      "c2": "errorhandling.rst#10.0",
+      "c3": "quickstart.rst#16.0",
+      "c4": "api.rst#0.0"
+    }
+  },
+  {
+    "id": "U11",
+    "question": "What is the maximum number of requests per second Flask can serve?",
+    "answerable": false,
+    "gold_quote": null,
+    "status": "REFUSED_MODEL",
+    "answer": "",
+    "verified": [],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "patterns/fileuploads.rst#2.0",
+      "c2": "patterns/fileuploads.rst#1.2",
+      "c3": "deploying/waitress.rst#2.0",
+      "c4": "patterns/favicon.rst#0.0"
+    }
+  },
+  {
+    "id": "U12",
+    "question": "How do I enable WebSocket rooms with Flask-SocketIO?",
+    "answerable": false,
+    "gold_quote": null,
+    "status": "REFUSED_MODEL",
+    "answer": "",
+    "verified": [],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "patterns/javascript.rst#3.0",
+      "c2": "cli.rst#4.0",
+      "c3": "patterns/javascript.rst#3.1",
+      "c4": "server.rst#2.0"
+    }
+  },
+  {
+    "id": "U13",
+    "question": "How do I store Flask sessions in Redis?",
+    "answerable": false,
+    "gold_quote": null,
+    "status": "REFUSED_MODEL",
+    "answer": "",
+    "verified": [],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "quickstart.rst#17.0",
+      "c2": "patterns/celery.rst#2.0",
+      "c3": "api.rst#9.0",
+      "c4": "testing.rst#7.0"
+    }
+  },
+  {
+    "id": "U14",
+    "question": "Which Python version is required to run Flask 0.1?",
+    "answerable": false,
+    "gold_quote": null,
+    "status": "REFUSED_MODEL",
+    "answer": "",
+    "verified": [],
+    "rejected": [],
+    "warnings": [],
+    "retrieved": {
+      "c1": "tutorial/deploy.rst#1.0",
+      "c2": "tutorial/install.rst#2.0",
+      "c3": "deploying/waitress.rst#2.0",
+      "c4": "tutorial/install.rst#1.0"
+    }
+  }
+]

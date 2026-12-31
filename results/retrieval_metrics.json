@@ -1,0 +1,38 @@
+{
+  "embedder": "lsa",
+  "n_questions": 36,
+  "n_chunks": 414,
+  "modes": {
+    "bm25": {
+      "hit@1": 0.694,
+      "hit@3": 0.889,
+      "hit@5": 0.917,
+      "mrr": 0.789,
+      "not_in_top10": [
+        "A27",
+        "A36"
+      ]
+    },
+    "dense": {
+      "hit@1": 0.667,
+      "hit@3": 0.861,
+      "hit@5": 0.917,
+      "mrr": 0.774,
+      "not_in_top10": []
+    },
+    "hybrid": {
+      "hit@1": 0.694,
+      "hit@3": 0.861,
+      "hit@5": 0.944,
+      "mrr": 0.79,
+      "not_in_top10": []
+    },
+    "hybrid_rerank": {
+      "hit@1": 0.75,
+      "hit@3": 0.889,
+      "hit@5": 0.972,
+      "mrr": 0.834,
+      "not_in_top10": []
+    }
+  }
+}

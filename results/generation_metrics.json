@@ -1,0 +1,17 @@
+{
+  "answerable_n": 36,
+  "unanswerable_n": 14,
+  "answered_with_verified_quote": "35/36",
+  "answered_and_quote_matches_gold": "32/36",
+  "answerable_accuracy": 0.889,
+  "answered_but_wrong_quote": 3,
+  "refused_answerable": 1,
+  "correct_refusals": "14/14",
+  "refusal_accuracy": 1.0,
+  "unanswerable_wrongly_answered": [],
+  "citations_total": 42,
+  "citations_rejected_by_code": 3,
+  "fabricated_quote_rate": 0.071,
+  "answers_with_unsupported_terms": 0,
+  "errors": 0
+}
