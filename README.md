@@ -49,7 +49,7 @@ BM25 alone misses 2 of 36 questions in the top 10; the hybrid modes miss none. W
 |---|---|
 | Answerable questions answered with a quote that code verified | 35 / 36 |
 | ...and the verified quote matches the gold quote (token overlap >= 0.6) | 32 / 36 (88.9%) |
-| Answered, verified quote, but different from the gold quote | 3 (not yet checked by hand; some may be valid alternative quotes) |
+| Answered, verified quote, but different from the gold quote | 3 (checked by hand below: 1 right answer with another valid quote, 1 incomplete, 1 only partly supported) |
 | Answerable questions refused | 1 |
 | Unanswerable questions correctly refused | 14 / 14 |
 | Unanswerable questions wrongly answered | 0 |
